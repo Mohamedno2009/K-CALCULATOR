@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة Liquid Glass</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="آلة حاسبة بتصميم Liquid Glass تعمل أونلاين وأوفلاين">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- مؤشر حالة الاتصال -->
+    <div class="connection-indicator" id="connectionIndicator">
+        <span class="connection-status online" id="connectionStatus">
+            <i class="fas fa-wifi"></i> متصل
+        </span>
+    </div>
+
+    <!-- الحاسبة -->
+    <div class="calculator">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-calculator"></i> Liquid Calc</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-toggle" title="تبديل الوضع">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button id="installBtn" class="install-btn" title="تثبيت التطبيق">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- الشاشة -->
+        <div class="display">
+            <div class="previous-operation" id="previousOperation"></div>
+            <div class="current-display" id="currentDisplay">0</div>
+        </div>
+        
+        <!-- الأزرار -->
+        <div class="buttons-grid" id="buttonsGrid">
+            <!-- سيتم إضافة الأزرار بالجافاسكريبت -->
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="mode-info">
+                <span id="themeStatus">الوضع النهاري</span>
+                <span class="connection-dot" id="connectionDot"></span>
+            </div>
+            <div class="app-info">
+                <span>Liquid Glass Calculator</span>
+                <span class="pwa-badge">PWA</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(function(registration) {
+                        console.log('✅ Service Worker registered successfully');
+                    })
+                    .catch(function(error) {
+                        console.log('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
